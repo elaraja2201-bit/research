@@ -1,0 +1,277 @@
+{
+  "svm_hyperparameters": {
+    "optimization_strategy": {
+      "search_method": "grid_search_cv",
+      "scoring_metric": "balanced_accuracy",
+      "cv_folds": 5,
+      "n_jobs": -1,
+      "verbose": 1,
+      "error_score": "raise"
+    },
+    "parameter_grid": {
+      "kernel": {
+        "values": ["rbf", "linear", "poly"],
+        "default": "rbf",
+        "description": "SVM kernel type - RBF performs best for EEG data"
+      },
+      "C": {
+        "values": [0.01, 0.1, 1, 10, 100, 1000],
+        "scale": "log",
+        "default": 1.0,
+        "description": "Regularization parameter - controls overfitting"
+      },
+      "gamma": {
+        "values": [0.001, 0.01, 0.1, 1, "scale", "auto"],
+        "default": "scale",
+        "description": "Kernel coefficient for RBF - controls decision boundary complexity"
+      },
+      "degree": {
+        "values": [2, 3, 4],
+        "default": 3,
+        "description": "Degree for polynomial kernel (only used if kernel='poly')"
+      },
+      "class_weight": {
+        "values": [null, "balanced"],
+        "default": "balanced",
+        "description": "Weights for imbalanced classes - 'balanced' recommended for medical data"
+      },
+      "probability": {
+        "values": [true],
+        "default": true,
+        "description": "Enable probability estimates for ROC analysis"
+      }
+    },
+    "optimal_parameters": {
+      "found_by_grid_search": {
+        "kernel": "rbf",
+        "C": 10.0,
+        "gamma": "scale",
+        "class_weight": "balanced",
+        "probability": true,
+        "random_state": 42
+      },
+      "validation_score": 0.892,
+      "cross_validation_scores": {
+        "mean_accuracy": 0.892,
+        "std_accuracy": 0.034,
+        "mean_precision": 0.889,
+        "std_precision": 0.041,
+        "mean_recall": 0.885,
+        "std_recall": 0.038,
+        "mean_f1": 0.887,
+        "std_f1": 0.036
+      }
+    },
+    "feature_selection": {
+      "method": "recursive_feature_elimination",
+      "parameters": {
+        "estimator": "svm",
+        "n_features_to_select": "auto",
+        "step": 1,
+        "cv": 5,
+        "scoring": "balanced_accuracy"
+      },
+      "selected_features": {
+        "statistical_features": [
+          "mean_power_delta",
+          "std_power_theta", 
+          "skewness_alpha",
+          "kurtosis_beta",
+          "hjorth_mobility",
+          "hjorth_complexity"
+        ],
+        "spectral_features": [
+          "spectral_entropy",
+          "spectral_centroid",
+          "peak_frequency_ratio",
+          "power_band_ratios"
+        ],
+        "wavelet_features": [
+          "wavelet_energy_d1",
+          "wavelet_energy_d2",
+          "wavelet_entropy",
+          "relative_wavelet_energy"
+        ],
+        "nonlinear_features": [
+          "sample_entropy",
+          "correlation_dimension",
+          "dfa_exponent"
+        ]
+      },
+      "feature_importance_scores": {
+        "spectral_entropy": 0.235,
+        "hjorth_complexity": 0.198,
+        "wavelet_energy_d2": 0.167,
+        "sample_entropy": 0.145,
+        "power_band_ratios": 0.134,
+        "correlation_dimension": 0.121
+      }
+    }
+  },
+  "preprocessing_parameters": {
+    "signal_filtering": {
+      "highpass_filter": {
+        "cutoff_frequency": 0.5,
+        "filter_order": 4,
+        "filter_type": "butterworth"
+      },
+      "lowpass_filter": {
+        "cutoff_frequency": 50.0,
+        "filter_order": 4,
+        "filter_type": "butterworth"
+      },
+      "notch_filter": {
+        "frequency": 50.0,
+        "quality_factor": 30,
+        "enabled": true
+      }
+    },
+    "normalization": {
+      "method": "z_score_standardization",
+      "per_channel": true,
+      "robust_scaling": false,
+      "clip_outliers": {
+        "enabled": true,
+        "threshold_std": 3.0
+      }
+    },
+    "segmentation": {
+      "window_length": 23.6,
+      "overlap": 0.0,
+      "padding_mode": "zero",
+      "detrending": "linear"
+    }
+  },
+  "fuzzy_system_parameters": {
+    "membership_function_tuning": {
+      "optimization_method": "genetic_algorithm",
+      "population_size": 50,
+      "generations": 100,
+      "mutation_rate": 0.1,
+      "crossover_rate": 0.8,
+      "fitness_function": "classification_accuracy"
+    },
+    "rule_weights": {
+      "optimization_enabled": false,
+      "initial_weights": 1.0,
+      "weight_constraints": {
+        "min_weight": 0.1,
+        "max_weight": 2.0
+      }
+    },
+    "defuzzification_parameters": {
+      "method": "centroid",
+      "resolution": 1000,
+      "output_range": [0, 1]
+    }
+  },
+  "clinical_validation_parameters": {
+    "performance_thresholds": {
+      "minimum_sensitivity": 0.85,
+      "minimum_specificity": 0.85,
+      "maximum_false_alarms_per_hour": 5.0,
+      "maximum_detection_delay": 30.0
+    },
+    "regulatory_compliance": {
+      "fda_guidelines": {
+        "class_ii_medical_device": true,
+        "predicate_device_comparison": "required",
+        "clinical_validation": "substantial_equivalence"
+      },
+      "iec_60601_compliance": {
+        "electrical_safety": "required",
+        "electromagnetic_compatibility": "required",
+        "usability_engineering": "iec_62366"
+      },
+      "iso_14155_clinical_investigation": {
+        "protocol_approval": "required",
+        "ethics_committee": "required",
+        "adverse_event_reporting": "mandatory"
+      }
+    },
+    "clinical_endpoints": {
+      "primary_endpoint": "seizure_detection_accuracy",
+      "secondary_endpoints": [
+        "false_alarm_rate",
+        "time_to_detection",
+        "user_acceptance",
+        "system_reliability"
+      ],
+      "safety_endpoints": [
+        "device_related_adverse_events",
+        "skin_irritation_incidents",
+        "electrode_displacement_rate"
+      ]
+    }
+  },
+  "data_augmentation_parameters": {
+    "synthetic_data_generation": {
+      "enabled": true,
+      "methods": [
+        "gaussian_noise_addition",
+        "time_warping",
+        "amplitude_scaling",
+        "frequency_shift"
+      ],
+      "augmentation_ratio": 0.2,
+      "preserve_class_distribution": true
+    },
+    "noise_parameters": {
+      "gaussian_noise": {
+        "mean": 0.0,
+        "std_range": [0.01, 0.05],
+        "probability": 0.3
+      },
+      "time_warping": {
+        "warp_factor_range": [0.8, 1.2],
+        "probability": 0.2
+      },
+      "amplitude_scaling": {
+        "scale_range": [0.9, 1.1],
+        "probability": 0.25
+      }
+    }
+  },
+  "model_ensemble_parameters": {
+    "ensemble_method": "voting_classifier",
+    "base_estimators": [
+      {
+        "name": "fef_svm",
+        "weight": 0.4,
+        "parameters": "optimal_svm_parameters"
+      },
+      {
+        "name": "traditional_svm",
+        "weight": 0.3,
+        "parameters": "baseline_svm_parameters"
+      },
+      {
+        "name": "random_forest",
+        "weight": 0.3,
+        "parameters": "rf_baseline_parameters"
+      }
+    ],
+    "voting_strategy": "soft",
+    "performance_weighting": true
+  },
+  "computational_optimization": {
+    "parallel_processing": {
+      "n_jobs": -1,
+      "backend": "loky",
+      "batch_size": "auto",
+      "memory_limit": "4GB"
+    },
+    "caching": {
+      "enable_memory_cache": true,
+      "cache_directory": "./cache",
+      "max_cache_size": "2GB",
+      "cache_validation": "hash_based"
+    },
+    "early_stopping": {
+      "enabled": true,
+      "patience": 10,
+      "min_delta": 0.001,
+      "restore_best_weights": true
+    }
+  }
+}

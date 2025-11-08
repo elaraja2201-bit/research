@@ -1,0 +1,218 @@
+[
+  {
+    "rule_number": 1,
+    "energy": "Low",
+    "entropy": "Low",
+    "variance": "Low",
+    "cutoff_frequency_action": "Increase",
+    "filter_order_action": "Decrease"
+  },
+  {
+    "rule_number": 2,
+    "energy": "Low",
+    "entropy": "Low",
+    "variance": "Medium",
+    "cutoff_frequency_action": "Increase",
+    "filter_order_action": "Decrease"
+  },
+  {
+    "rule_number": 3,
+    "energy": "Low",
+    "entropy": "Low",
+    "variance": "High",
+    "cutoff_frequency_action": "Increase",
+    "filter_order_action": "Decrease"
+  },
+  {
+    "rule_number": 4,
+    "energy": "Low",
+    "entropy": "Medium",
+    "variance": "Low",
+    "cutoff_frequency_action": "Maintain",
+    "filter_order_action": "Maintain"
+  },
+  {
+    "rule_number": 5,
+    "energy": "Low",
+    "entropy": "Medium",
+    "variance": "Medium",
+    "cutoff_frequency_action": "Maintain",
+    "filter_order_action": "Maintain"
+  },
+  {
+    "rule_number": 6,
+    "energy": "Low",
+    "entropy": "Medium",
+    "variance": "High",
+    "cutoff_frequency_action": "Decrease",
+    "filter_order_action": "Maintain"
+  },
+  {
+    "rule_number": 7,
+    "energy": "Low",
+    "entropy": "High",
+    "variance": "Low",
+    "cutoff_frequency_action": "Maintain",
+    "filter_order_action": "Maintain"
+  },
+  {
+    "rule_number": 8,
+    "energy": "Low",
+    "entropy": "High",
+    "variance": "Medium",
+    "cutoff_frequency_action": "Maintain",
+    "filter_order_action": "Maintain"
+  },
+  {
+    "rule_number": 9,
+    "energy": "Low",
+    "entropy": "High",
+    "variance": "High",
+    "cutoff_frequency_action": "Decrease",
+    "filter_order_action": "Maintain"
+  },
+  {
+    "rule_number": 10,
+    "energy": "Medium",
+    "entropy": "Low",
+    "variance": "Low",
+    "cutoff_frequency_action": "Maintain",
+    "filter_order_action": "Maintain"
+  },
+  {
+    "rule_number": 11,
+    "energy": "Medium",
+    "entropy": "Low",
+    "variance": "Medium",
+    "cutoff_frequency_action": "Maintain",
+    "filter_order_action": "Maintain"
+  },
+  {
+    "rule_number": 12,
+    "energy": "Medium",
+    "entropy": "Low",
+    "variance": "High",
+    "cutoff_frequency_action": "Decrease",
+    "filter_order_action": "Maintain"
+  },
+  {
+    "rule_number": 13,
+    "energy": "Medium",
+    "entropy": "Medium",
+    "variance": "Low",
+    "cutoff_frequency_action": "Maintain",
+    "filter_order_action": "Maintain"
+  },
+  {
+    "rule_number": 14,
+    "energy": "Medium",
+    "entropy": "Medium",
+    "variance": "Medium",
+    "cutoff_frequency_action": "Maintain",
+    "filter_order_action": "Maintain"
+  },
+  {
+    "rule_number": 15,
+    "energy": "Medium",
+    "entropy": "Medium",
+    "variance": "High",
+    "cutoff_frequency_action": "Decrease",
+    "filter_order_action": "Maintain"
+  },
+  {
+    "rule_number": 16,
+    "energy": "Medium",
+    "entropy": "High",
+    "variance": "Low",
+    "cutoff_frequency_action": "Maintain",
+    "filter_order_action": "Maintain"
+  },
+  {
+    "rule_number": 17,
+    "energy": "Medium",
+    "entropy": "High",
+    "variance": "Medium",
+    "cutoff_frequency_action": "Maintain",
+    "filter_order_action": "Maintain"
+  },
+  {
+    "rule_number": 18,
+    "energy": "Medium",
+    "entropy": "High",
+    "variance": "High",
+    "cutoff_frequency_action": "Decrease",
+    "filter_order_action": "Maintain"
+  },
+  {
+    "rule_number": 19,
+    "energy": "High",
+    "entropy": "Low",
+    "variance": "Low",
+    "cutoff_frequency_action": "Maintain",
+    "filter_order_action": "Maintain"
+  },
+  {
+    "rule_number": 20,
+    "energy": "High",
+    "entropy": "Low",
+    "variance": "Medium",
+    "cutoff_frequency_action": "Maintain",
+    "filter_order_action": "Maintain"
+  },
+  {
+    "rule_number": 21,
+    "energy": "High",
+    "entropy": "Low",
+    "variance": "High",
+    "cutoff_frequency_action": "Decrease",
+    "filter_order_action": "Maintain"
+  },
+  {
+    "rule_number": 22,
+    "energy": "High",
+    "entropy": "Medium",
+    "variance": "Low",
+    "cutoff_frequency_action": "Maintain",
+    "filter_order_action": "Maintain"
+  },
+  {
+    "rule_number": 23,
+    "energy": "High",
+    "entropy": "Medium",
+    "variance": "Medium",
+    "cutoff_frequency_action": "Maintain",
+    "filter_order_action": "Maintain"
+  },
+  {
+    "rule_number": 24,
+    "energy": "High",
+    "entropy": "Medium",
+    "variance": "High",
+    "cutoff_frequency_action": "Decrease",
+    "filter_order_action": "Maintain"
+  },
+  {
+    "rule_number": 25,
+    "energy": "High",
+    "entropy": "High",
+    "variance": "Low",
+    "cutoff_frequency_action": "Decrease",
+    "filter_order_action": "Increase"
+  },
+  {
+    "rule_number": 26,
+    "energy": "High",
+    "entropy": "High",
+    "variance": "Medium",
+    "cutoff_frequency_action": "Decrease",
+    "filter_order_action": "Increase"
+  },
+  {
+    "rule_number": 27,
+    "energy": "High",
+    "entropy": "High",
+    "variance": "High",
+    "cutoff_frequency_action": "Decrease",
+    "filter_order_action": "Increase"
+  }
+]

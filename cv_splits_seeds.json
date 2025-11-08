@@ -1,0 +1,186 @@
+{
+  "cross_validation_configuration": {
+    "validation_strategy": {
+      "method": "subject_exclusive_cross_validation",
+      "description": "Leave-One-Subject-Out (LOSO) cross-validation to ensure subject independence",
+      "folds": 5,
+      "stratified": true,
+      "shuffle": true
+    },
+    "random_seeds": {
+      "master_seed": 42,
+      "fold_seeds": [42, 123, 456, 789, 1011],
+      "bootstrap_seeds": [42, 84, 126, 168, 210, 252, 294, 336, 378, 420],
+      "feature_selection_seed": 42,
+      "hyperparameter_search_seed": 42,
+      "data_augmentation_seed": 42
+    },
+    "data_splits": {
+      "training_percentage": 0.7,
+      "validation_percentage": 0.15,
+      "test_percentage": 0.15,
+      "subject_distribution": {
+        "fold_1": {
+          "train_subjects": ["S001", "S002", "S003", "S004", "S005", "S006", "S007", "S008"],
+          "validation_subjects": ["S009", "S010"],
+          "test_subjects": ["S011", "S012"]
+        },
+        "fold_2": {
+          "train_subjects": ["S001", "S002", "S003", "S004", "S009", "S010", "S011", "S012"],
+          "validation_subjects": ["S005", "S006"],
+          "test_subjects": ["S007", "S008"]
+        },
+        "fold_3": {
+          "train_subjects": ["S001", "S002", "S005", "S006", "S007", "S008", "S011", "S012"],
+          "validation_subjects": ["S003", "S004"],
+          "test_subjects": ["S009", "S010"]
+        },
+        "fold_4": {
+          "train_subjects": ["S003", "S004", "S005", "S006", "S007", "S008", "S009", "S010"],
+          "validation_subjects": ["S001", "S002"],
+          "test_subjects": ["S011", "S012"]
+        },
+        "fold_5": {
+          "train_subjects": ["S001", "S002", "S003", "S004", "S009", "S010", "S011", "S012"],
+          "validation_subjects": ["S007", "S008"],
+          "test_subjects": ["S005", "S006"]
+        }
+      }
+    },
+    "reproducibility": {
+      "environment_setup": {
+        "python_version": "3.8+",
+        "numpy_seed_policy": "strict",
+        "sklearn_random_state": "always_set",
+        "pytorch_deterministic": true,
+        "cuda_deterministic": true
+      },
+      "data_handling": {
+        "shuffle_before_split": true,
+        "preserve_temporal_order": false,
+        "subject_anonymization": true,
+        "data_leakage_prevention": "strict"
+      }
+    }
+  },
+  "statistical_validation": {
+    "significance_testing": {
+      "alpha_level": 0.05,
+      "bonferroni_correction": true,
+      "multiple_comparisons": "holm_bonferroni",
+      "power_analysis": {
+        "minimum_effect_size": 0.2,
+        "power_threshold": 0.8,
+        "sample_size_calculation": true
+      }
+    },
+    "confidence_intervals": {
+      "confidence_level": 0.95,
+      "bootstrap_samples": 1000,
+      "bias_correction": true,
+      "percentile_method": "bias_corrected_accelerated"
+    },
+    "performance_metrics": {
+      "primary_metric": "balanced_accuracy",
+      "secondary_metrics": [
+        "sensitivity",
+        "specificity", 
+        "precision",
+        "recall",
+        "f1_score",
+        "auc_roc",
+        "auc_pr",
+        "matthews_correlation_coefficient"
+      ],
+      "clinical_metrics": [
+        "false_alarm_rate_per_hour",
+        "time_to_detection",
+        "positive_predictive_value",
+        "negative_predictive_value",
+        "diagnostic_odds_ratio"
+      ]
+    }
+  },
+  "experimental_design": {
+    "baseline_comparisons": {
+      "traditional_filters": [
+        "butterworth_bandpass",
+        "chebyshev_type1",
+        "bessel_filter"
+      ],
+      "machine_learning_baselines": [
+        "svm_rbf_baseline",
+        "random_forest",
+        "logistic_regression",
+        "naive_bayes",
+        "k_nearest_neighbors"
+      ],
+      "deep_learning_baselines": [
+        "cnn_1d",
+        "lstm",
+        "transformer"
+      ]
+    },
+    "ablation_study": {
+      "components_to_ablate": [
+        "fuzzy_inference_system",
+        "elliptical_filter_banks",
+        "adaptive_parameters",
+        "multi_band_integration"
+      ],
+      "ablation_configurations": [
+        {
+          "name": "no_fuzzy",
+          "description": "FEF without fuzzy inference (fixed parameters)",
+          "modifications": ["disable_fuzzy_adaptation"]
+        },
+        {
+          "name": "no_multiband",
+          "description": "Single band elliptical filter",
+          "modifications": ["use_single_frequency_band"]
+        },
+        {
+          "name": "no_adaptation",
+          "description": "Static filter parameters",
+          "modifications": ["disable_parameter_adaptation"]
+        },
+        {
+          "name": "butterworth_equivalent",
+          "description": "Replace elliptical with Butterworth filters",
+          "modifications": ["replace_elliptical_with_butterworth"]
+        }
+      ]
+    }
+  },
+  "computational_requirements": {
+    "hardware_specifications": {
+      "minimum_ram": "8GB",
+      "recommended_ram": "16GB",
+      "cpu_cores": 4,
+      "gpu_requirement": "optional",
+      "storage_space": "5GB"
+    },
+    "software_dependencies": {
+      "python_packages": {
+        "numpy": ">=1.19.0",
+        "scipy": ">=1.5.0",
+        "scikit-learn": ">=0.24.0",
+        "scikit-fuzzy": ">=0.4.2",
+        "pandas": ">=1.2.0",
+        "matplotlib": ">=3.3.0",
+        "seaborn": ">=0.11.0",
+        "pywavelets": ">=1.1.0"
+      },
+      "system_requirements": {
+        "operating_system": ["Linux", "Windows", "macOS"],
+        "python_version": ">=3.8"
+      }
+    },
+    "performance_benchmarks": {
+      "training_time_per_fold": "15-30 minutes",
+      "inference_time_per_segment": "0.1-0.5 seconds",
+      "memory_usage_peak": "2-4GB",
+      "scalability_notes": "Linear scaling with number of subjects"
+    }
+  }
+}

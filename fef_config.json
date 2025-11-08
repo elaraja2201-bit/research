@@ -1,0 +1,355 @@
+{
+  "fef_configuration": {
+    "filter_specifications": {
+      "elliptical_filters": {
+        "filter_order": 4,
+        "filter_type": "ellip",
+        "ripple_passband": 1.0,
+        "attenuation_stopband": 40.0,
+        "frequency_bands": {
+          "delta": {
+            "passband": [0.5, 4.0],
+            "stopband": [0.1, 8.0],
+            "description": "Delta wave (0.5-4 Hz)"
+          },
+          "theta": {
+            "passband": [4.0, 8.0],
+            "stopband": [2.0, 12.0],
+            "description": "Theta wave (4-8 Hz)"
+          },
+          "alpha": {
+            "passband": [8.0, 13.0],
+            "stopband": [5.0, 20.0],
+            "description": "Alpha wave (8-13 Hz)"
+          },
+          "beta": {
+            "passband": [13.0, 30.0],
+            "stopband": [10.0, 35.0],
+            "description": "Beta wave (13-30 Hz)"
+          }
+        }
+      },
+      "sampling_parameters": {
+        "sampling_rate": 173.61,
+        "segment_duration": 23.6,
+        "overlap_percentage": 0.0,
+        "window_function": "hann"
+      }
+    },
+    "fuzzy_system_configuration": {
+      "membership_functions": {
+        "signal_power": {
+          "low": {
+            "type": "triangular",
+            "parameters": [0, 0, 0.5],
+            "universe": [0, 1]
+          },
+          "medium": {
+            "type": "triangular", 
+            "parameters": [0.2, 0.5, 0.8],
+            "universe": [0, 1]
+          },
+          "high": {
+            "type": "triangular",
+            "parameters": [0.5, 1, 1],
+            "universe": [0, 1]
+          }
+        },
+        "spectral_entropy": {
+          "low": {
+            "type": "triangular",
+            "parameters": [0, 0, 0.4],
+            "universe": [0, 1]
+          },
+          "medium": {
+            "type": "triangular",
+            "parameters": [0.2, 0.5, 0.8],
+            "universe": [0, 1]
+          },
+          "high": {
+            "type": "triangular",
+            "parameters": [0.6, 1, 1],
+            "universe": [0, 1]
+          }
+        },
+        "frequency_dominance": {
+          "low": {
+            "type": "triangular",
+            "parameters": [0, 0, 0.3],
+            "universe": [0, 1]
+          },
+          "medium": {
+            "type": "triangular",
+            "parameters": [0.1, 0.5, 0.9],
+            "universe": [0, 1]
+          },
+          "high": {
+            "type": "triangular",
+            "parameters": [0.7, 1, 1],
+            "universe": [0, 1]
+          }
+        },
+        "filter_adaptation": {
+          "decrease": {
+            "type": "triangular",
+            "parameters": [0, 0, 0.3],
+            "universe": [0, 1]
+          },
+          "maintain": {
+            "type": "triangular",
+            "parameters": [0.2, 0.5, 0.8],
+            "universe": [0, 1]
+          },
+          "increase": {
+            "type": "triangular",
+            "parameters": [0.7, 1, 1],
+            "universe": [0, 1]
+          }
+        }
+      },
+      "fuzzy_rules": [
+        {
+          "rule_id": 1,
+          "antecedent": "IF signal_power is low AND spectral_entropy is low AND frequency_dominance is low",
+          "consequent": "THEN filter_adaptation is maintain",
+          "weight": 1.0
+        },
+        {
+          "rule_id": 2,
+          "antecedent": "IF signal_power is low AND spectral_entropy is low AND frequency_dominance is medium",
+          "consequent": "THEN filter_adaptation is increase",
+          "weight": 1.0
+        },
+        {
+          "rule_id": 3,
+          "antecedent": "IF signal_power is low AND spectral_entropy is low AND frequency_dominance is high",
+          "consequent": "THEN filter_adaptation is increase",
+          "weight": 1.0
+        },
+        {
+          "rule_id": 4,
+          "antecedent": "IF signal_power is low AND spectral_entropy is medium AND frequency_dominance is low",
+          "consequent": "THEN filter_adaptation is decrease",
+          "weight": 1.0
+        },
+        {
+          "rule_id": 5,
+          "antecedent": "IF signal_power is low AND spectral_entropy is medium AND frequency_dominance is medium",
+          "consequent": "THEN filter_adaptation is maintain",
+          "weight": 1.0
+        },
+        {
+          "rule_id": 6,
+          "antecedent": "IF signal_power is low AND spectral_entropy is medium AND frequency_dominance is high",
+          "consequent": "THEN filter_adaptation is increase",
+          "weight": 1.0
+        },
+        {
+          "rule_id": 7,
+          "antecedent": "IF signal_power is low AND spectral_entropy is high AND frequency_dominance is low",
+          "consequent": "THEN filter_adaptation is decrease",
+          "weight": 1.0
+        },
+        {
+          "rule_id": 8,
+          "antecedent": "IF signal_power is low AND spectral_entropy is high AND frequency_dominance is medium",
+          "consequent": "THEN filter_adaptation is decrease",
+          "weight": 1.0
+        },
+        {
+          "rule_id": 9,
+          "antecedent": "IF signal_power is low AND spectral_entropy is high AND frequency_dominance is high",
+          "consequent": "THEN filter_adaptation is maintain",
+          "weight": 1.0
+        },
+        {
+          "rule_id": 10,
+          "antecedent": "IF signal_power is medium AND spectral_entropy is low AND frequency_dominance is low",
+          "consequent": "THEN filter_adaptation is increase",
+          "weight": 1.0
+        },
+        {
+          "rule_id": 11,
+          "antecedent": "IF signal_power is medium AND spectral_entropy is low AND frequency_dominance is medium",
+          "consequent": "THEN filter_adaptation is increase",
+          "weight": 1.0
+        },
+        {
+          "rule_id": 12,
+          "antecedent": "IF signal_power is medium AND spectral_entropy is low AND frequency_dominance is high",
+          "consequent": "THEN filter_adaptation is increase",
+          "weight": 1.0
+        },
+        {
+          "rule_id": 13,
+          "antecedent": "IF signal_power is medium AND spectral_entropy is medium AND frequency_dominance is low",
+          "consequent": "THEN filter_adaptation is maintain",
+          "weight": 1.0
+        },
+        {
+          "rule_id": 14,
+          "antecedent": "IF signal_power is medium AND spectral_entropy is medium AND frequency_dominance is medium",
+          "consequent": "THEN filter_adaptation is maintain",
+          "weight": 1.0
+        },
+        {
+          "rule_id": 15,
+          "antecedent": "IF signal_power is medium AND spectral_entropy is medium AND frequency_dominance is high",
+          "consequent": "THEN filter_adaptation is increase",
+          "weight": 1.0
+        },
+        {
+          "rule_id": 16,
+          "antecedent": "IF signal_power is medium AND spectral_entropy is high AND frequency_dominance is low",
+          "consequent": "THEN filter_adaptation is decrease",
+          "weight": 1.0
+        },
+        {
+          "rule_id": 17,
+          "antecedent": "IF signal_power is medium AND spectral_entropy is high AND frequency_dominance is medium",
+          "consequent": "THEN filter_adaptation is maintain",
+          "weight": 1.0
+        },
+        {
+          "rule_id": 18,
+          "antecedent": "IF signal_power is medium AND spectral_entropy is high AND frequency_dominance is high",
+          "consequent": "THEN filter_adaptation is maintain",
+          "weight": 1.0
+        },
+        {
+          "rule_id": 19,
+          "antecedent": "IF signal_power is high AND spectral_entropy is low AND frequency_dominance is low",
+          "consequent": "THEN filter_adaptation is increase",
+          "weight": 1.0
+        },
+        {
+          "rule_id": 20,
+          "antecedent": "IF signal_power is high AND spectral_entropy is low AND frequency_dominance is medium",
+          "consequent": "THEN filter_adaptation is increase",
+          "weight": 1.0
+        },
+        {
+          "rule_id": 21,
+          "antecedent": "IF signal_power is high AND spectral_entropy is low AND frequency_dominance is high",
+          "consequent": "THEN filter_adaptation is increase",
+          "weight": 1.0
+        },
+        {
+          "rule_id": 22,
+          "antecedent": "IF signal_power is high AND spectral_entropy is medium AND frequency_dominance is low",
+          "consequent": "THEN filter_adaptation is increase",
+          "weight": 1.0
+        },
+        {
+          "rule_id": 23,
+          "antecedent": "IF signal_power is high AND spectral_entropy is medium AND frequency_dominance is medium",
+          "consequent": "THEN filter_adaptation is increase",
+          "weight": 1.0
+        },
+        {
+          "rule_id": 24,
+          "antecedent": "IF signal_power is high AND spectral_entropy is medium AND frequency_dominance is high",
+          "consequent": "THEN filter_adaptation is increase",
+          "weight": 1.0
+        },
+        {
+          "rule_id": 25,
+          "antecedent": "IF signal_power is high AND spectral_entropy is high AND frequency_dominance is low",
+          "consequent": "THEN filter_adaptation is maintain",
+          "weight": 1.0
+        },
+        {
+          "rule_id": 26,
+          "antecedent": "IF signal_power is high AND spectral_entropy is high AND frequency_dominance is medium",
+          "consequent": "THEN filter_adaptation is maintain",
+          "weight": 1.0
+        },
+        {
+          "rule_id": 27,
+          "antecedent": "IF signal_power is high AND spectral_entropy is high AND frequency_dominance is high",
+          "consequent": "THEN filter_adaptation is maintain",
+          "weight": 1.0
+        }
+      ],
+      "defuzzification_method": "centroid",
+      "inference_method": "mamdani"
+    }
+  },
+  "feature_extraction": {
+    "statistical_features": {
+      "time_domain": [
+        "mean",
+        "standard_deviation",
+        "variance",
+        "skewness",
+        "kurtosis",
+        "root_mean_square",
+        "zero_crossing_rate",
+        "hjorth_activity",
+        "hjorth_mobility", 
+        "hjorth_complexity"
+      ],
+      "frequency_domain": [
+        "spectral_centroid",
+        "spectral_bandwidth",
+        "spectral_rolloff",
+        "spectral_flux",
+        "power_spectral_density",
+        "peak_frequency",
+        "median_frequency",
+        "spectral_entropy"
+      ]
+    },
+    "wavelet_features": {
+      "wavelet_type": "db4",
+      "decomposition_levels": 5,
+      "features": [
+        "detail_coefficients_energy",
+        "approximation_coefficients_energy",
+        "relative_wavelet_energy",
+        "wavelet_entropy"
+      ]
+    },
+    "nonlinear_features": [
+      "sample_entropy",
+      "approximate_entropy",
+      "correlation_dimension",
+      "lyapunov_exponent",
+      "detrended_fluctuation_analysis"
+    ]
+  },
+  "preprocessing": {
+    "filtering": {
+      "highpass_cutoff": 0.5,
+      "lowpass_cutoff": 50.0,
+      "notch_filter": {
+        "enabled": true,
+        "frequency": 50.0,
+        "quality_factor": 30
+      }
+    },
+    "normalization": {
+      "method": "z_score",
+      "per_channel": true
+    },
+    "artifact_removal": {
+      "ica_components": 10,
+      "threshold_amplitude": 100.0,
+      "gradient_threshold": 75.0
+    }
+  },
+  "validation": {
+    "quality_metrics": [
+      "signal_to_noise_ratio",
+      "baseline_drift",
+      "electrode_impedance",
+      "motion_artifacts"
+    ],
+    "acceptance_criteria": {
+      "min_snr": 20.0,
+      "max_baseline_drift": 5.0,
+      "max_impedance": 5000.0,
+      "artifact_threshold": 0.1
+    }
+  }
+}
